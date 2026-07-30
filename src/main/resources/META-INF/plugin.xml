@@ -1,0 +1,46 @@
+<idea-plugin>
+    <id>com.asbridge.api-bridge</id>
+    <name>AS API Bridge</name>
+    <vendor email="local@localhost">Local</vendor>
+    <description><![CDATA[
+    <p>Android Studio / IntelliJ 内置 API Bridge。</p>
+    <ul>
+      <li>可配置哪些模型需要协议转换：responses → 上游 chat 流式 → 回 responses SSE</li>
+      <li>未配置/未命中的模型：原样透传</li>
+      <li>Authorization / x-api-key 优先透传；可选 Fallback API Key</li>
+      <li>自动清洗 tools 空 enum</li>
+    </ul>
+    ]]></description>
+
+    <idea-version since-build="241" until-build="299.*"/>
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.asbridge.BridgeSettingsState"/>
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.asbridge.BridgeConfigurable"
+                id="com.asbridge.settings"
+                displayName="AS API Bridge"/>
+        <notificationGroup id="AS API Bridge" displayType="BALLOON"/>
+        <postStartupActivity implementation="com.asbridge.BridgeStartupActivity"/>
+    </extensions>
+
+    <actions>
+        <group id="ASAPIBridge.Menu" text="AS API Bridge" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="ASAPIBridge.Start"
+                    class="com.asbridge.StartBridgeAction"
+                    text="Start Bridge"
+                    description="Start local API bridge server"/>
+            <action id="ASAPIBridge.Stop"
+                    class="com.asbridge.StopBridgeAction"
+                    text="Stop Bridge"
+                    description="Stop local API bridge server"/>
+            <action id="ASAPIBridge.Toggle"
+                    class="com.asbridge.ToggleBridgeAction"
+                    text="Toggle Bridge"
+                    description="Start or stop API bridge"/>
+        </group>
+    </actions>
+</idea-plugin>
